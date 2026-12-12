@@ -463,8 +463,8 @@ function MotionPage() {
 function IconsPage() {
   return (
     <>
-      <p className="s-lead">기본은 outline 아이콘이고 Selected 상태는 fill 아이콘을 사용합니다.</p>
-      <Sec id="set" title="기본 아이콘" text={`앱에서 쓰는 기본 아이콘 ${iconNames.length}개입니다. 칸을 누르면 이름이 복사됩니다.`}>
+      <p className="s-lead">아이콘은 글자를 읽지 않아도 무엇을 하는지 바로 알 수 있게 합니다.</p>
+      <Sec id="set" title="기본 아이콘" text={`앱에서 쓰는 기본 아이콘 ${iconNames.length}개입니다. 평소에는 outline 아이콘을 쓰고 Selected 상태에는 fill 아이콘을 씁니다. 칸을 누르면 이름이 복사됩니다.`}>
         <div className="s-icons">
           {iconNames.map((n) => (
             <button data-tip="이름 복사" key={n} className="s-icon" onClick={() => copy(n)}><Icon name={n} /><code>{n}</code></button>
