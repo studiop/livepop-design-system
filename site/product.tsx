@@ -82,7 +82,7 @@ import { PressFeedback } from 'livepop-ui';
 <PressFeedback />`}</Code>
       </Sec>
       <Sec id="first" title="사용법" text="컴포넌트는 livepop-ui에서 불러옵니다.">
-        <Stage><div style={{ width: 362 }}><Button variant="primary" size="lg" fullWidth>159,600원 결제하기</Button></div></Stage>
+        <Stage><div className="s-w362"><Button variant="primary" size="lg" fullWidth>159,600원 결제하기</Button></div></Stage>
         <Code>{`import { Button } from 'livepop-ui';
 
 <Button variant="primary" size="lg" fullWidth>159,600원 결제하기</Button>`}</Code>
@@ -532,7 +532,7 @@ function Buttons() {
         <Stage col>
           <div className="s-row3"><SocialButton brand="kakao" /><SocialButton brand="apple" /><SocialButton brand="google" /></div>
           <div className="s-row3"><SocialButton brand="kakao" shape="circle" /><SocialButton brand="apple" shape="circle" /><SocialButton brand="google" shape="circle" /></div>
-          <div style={{ width: 362 }}><SocialButton brand="google" shape="label" /></div>
+          <div className="s-w362"><SocialButton brand="google" shape="label" /></div>
         </Stage>
       </Sec>
     </>
@@ -631,7 +631,7 @@ function Cards() {
     <>
       <p className="s-lead">라이브와 상품 정보를 한 덩어리로 보여 줄 때 사용하는 컴포넌트입니다.</p>
       <Sec id="feature" title="라이브 피처 카드" text="추천 라이브 하나를 크게 표시합니다. 타이틀은 영문 대문자 Display를 사용합니다.">
-        <Stage><div style={{ width: 362 }}><LiveCardFeature image={FEATURED.image} host={FEATURED.host} title={FEATURED.title} meta={FEATURED.meta} action={heart} /></div></Stage>
+        <Stage><div className="s-w362"><LiveCardFeature image={FEATURED.image} host={FEATURED.host} title={FEATURED.title} meta={FEATURED.meta} action={heart} /></div></Stage>
       </Sec>
       <Sec id="thumbnail" title="라이브 썸네일 카드와 리스트" text="가로 스크롤 썸네일 카드와 세로 리스트입니다. 찜하면 하트 아이콘이 분홍색으로 채워집니다.">
         <Stage>
