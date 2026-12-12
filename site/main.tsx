@@ -315,7 +315,6 @@ function BrandPage() {
 
 /* ---------- app ---------- */
 /* ---------- per-page title and description (search results and link previews) ---------- */
-const SITE = 'LIVEPOP Design';
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
   let m = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m); }
@@ -324,10 +323,10 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 function useHead(route: Route) {
   useEffect(() => {
     const page = PRODUCT_PAGES.find((p) => p.id === route.page);
-    // site name first, then area and page
+    // brand name first: 라이브팝 브랜드 가이드 / 라이브팝 프로덕트 가이드 – 색상
     const title = route.area === 'product' && page
-      ? `${SITE} | 프로덕트 – ${page.label}`
-      : `${SITE} | 브랜드 가이드`;
+      ? `라이브팝 프로덕트 가이드 – ${page.label}`
+      : '라이브팝 브랜드 가이드';
     // the description is the page's own lead sentence, so it never drifts from the page
     const lead = document.querySelector(route.area === 'product' ? 'main .s-lead' : 'main .s-body-after')?.textContent?.trim() ?? '';
     document.title = title;
