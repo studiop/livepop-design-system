@@ -143,11 +143,11 @@ const NEUTRALS = [
   { name: 'Pink Black', hex: '#2B111E' },
 ];
 const PAIRS = [
-  { fg: '#0C1B04', bg: '#C5F655', label: '팝 라임 위 라임 블랙' },
-  { fg: '#C5F655', bg: '#0C1B04', label: '라임 블랙 위 팝 라임' },
-  { fg: '#0C1B04', bg: '#F0F2EE', label: '라이트 그레이 위 라임 블랙' },
-  { fg: '#0D2322', bg: '#7DFAF3', label: '아쿠아 블루 위 아쿠아 블랙' },
-  { fg: '#2B111E', bg: '#F969B3', label: '라이브 핑크 위 핑크 블랙' },
+  { fg: '#0C1B04', bg: '#C5F655', label: '라임 블랙 / 팝 라임' },
+  { fg: '#C5F655', bg: '#0C1B04', label: '팝 라임 / 라임 블랙' },
+  { fg: '#0C1B04', bg: '#F0F2EE', label: '라임 블랙 / 라이트 그레이' },
+  { fg: '#0D2322', bg: '#7DFAF3', label: '아쿠아 블랙 / 아쿠아 블루' },
+  { fg: '#2B111E', bg: '#F969B3', label: '핑크 블랙 / 라이브 핑크' },
 ];
 /* motions from the Figma brand guide (frames 09 · 11–17), rendered by Figma and cropped to the motion panel.
    words are the guide's own captions */
@@ -171,7 +171,7 @@ function Clip({ name, label }: { name: string; label: string }) {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} className="s-clip" src={`video/${name}.mp4?v=709`} poster={`video/${name}.jpg`} muted loop playsInline preload="metadata" aria-label={label} />;
+  return <video ref={ref} className="s-clip" src={`video/${name}.mp4?v=srgb`} poster={`video/${name}.jpg`} muted loop playsInline preload="metadata" aria-label={label} />;
 }
 
 /* combination mark motion, from Figma "09 · Motion · Combination Mark" */
