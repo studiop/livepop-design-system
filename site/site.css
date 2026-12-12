@@ -154,7 +154,9 @@ span.s-toc-row { cursor: default; color: color-mix(in srgb, var(--s-fg) 56%, tra
 .s-pair { container-type: inline-size; aspect-ratio: 3 / 4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
 .s-pair-aa { font-family: var(--lp-font-display); font-weight: 800; font-size: 40cqw; line-height: 0.8; align-self: center; margin-top: 30%; }
 .s-pair-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-size: 13px; line-height: 1.35; }
-.s-pair-meta b { font-weight: 600; }
+.s-pair-meta span { min-width: 0; }
+.s-pair-meta b { flex: none; font-weight: 600; }
+@container (max-width: 150px) { .s-pair-meta { font-size: 12px; } }
 
 
 .s-next { display: flex; justify-content: space-between; gap: 24px; margin-top: var(--s-sp-sec); padding-top: 32px; font-size: clamp(18px, 15.89px + 0.563vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
@@ -195,6 +197,11 @@ span.s-toc-row { cursor: default; color: color-mix(in srgb, var(--s-fg) 56%, tra
 }
 @media (max-width: 720px) {
   .s-swatches, .s-values, .s-fonts { grid-template-columns: 1fr; }
+  /* one column: wide cards so the page doesn't turn into tall empty blocks */
+  .s-value { aspect-ratio: 16 / 10; }
+  .s-value b { font-size: 14cqw; }
+  .s-sw { aspect-ratio: 16 / 10; }
+  .s-font { aspect-ratio: 16 / 10; }
   .s-logos, .s-logos[data-type] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .s-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .s-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -425,3 +432,7 @@ span.s-toc-row { cursor: default; color: color-mix(in srgb, var(--s-fg) 56%, tra
 .s-ctip { position: fixed; z-index: 70; left: 0; top: 0; padding: 8px 14px; border-radius: 999px; background: var(--s-fg); color: var(--s-bg); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; box-shadow: 0 6px 20px rgba(12, 27, 4, 0.18); transition: opacity 120ms var(--s-ease); }
 .s-ctip[data-on='true'] { opacity: 1; }
 button.s-logo-card { font: inherit; color: inherit; border: 0; cursor: pointer; text-align: inherit; }
+
+/* Korean line breaks: balanced headings, no lone word on the last line */
+.s-ptitle, .s-lead, .s-h2, .s-h3, .s-cta h2 { text-wrap: balance; }
+.s-body, .s-sub, .s-body-after, .s-value p, figcaption { text-wrap: pretty; }
