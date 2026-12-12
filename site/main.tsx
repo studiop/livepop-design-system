@@ -86,7 +86,7 @@ function Top({ route }: { route: Route }) {
   }, []);
   return (
     <header className="s-top" data-solid={solid}>
-      <a className="s-logo s-pill" href="#/" aria-label="라이브팝 디자인 홈"><Logo type="symbol" height={24} /></a>
+      <a className="s-logo s-pill" href="#/" aria-label="LIVEPOP 디자인 홈"><Logo type="symbol" height={24} /></a>
       <Switch area={route.area} />
       <Theme />
     </header>
@@ -152,14 +152,14 @@ const PAIRS = [
 /* motions from the Figma brand guide (frames 09 · 11–17), rendered by Figma and cropped to the motion panel.
    words are the guide's own captions */
 const MOTIONS: { id: string; name: string; text: string; clips: string[]; shape: 'wide' | 'band' | 'tall' }[] = [
-  { id: 'wordmark', name: '워드마크', text: '라이브팝 워드마크 애니메이션입니다.', clips: ['wordmark'], shape: 'wide' },
+  { id: 'wordmark', name: '워드마크', text: 'LIVEPOP 워드마크 애니메이션입니다.', clips: ['wordmark'], shape: 'wide' },
   { id: 'combo', name: '조합 마크', text: '팝콘 심볼과 워드마크를 조합한 로고 애니메이션입니다.', clips: ['combo'], shape: 'wide' },
   { id: 'loading', name: '로딩', text: '로딩 중에는 워드마크의 O 자리에 여러 아이콘이 번갈아 나타납니다.', clips: ['loading'], shape: 'wide' },
   { id: 'logobadge', name: '로고 배지', text: '팝콘 심볼과 워드마크로 구성된 로고 배지입니다.', clips: ['logobadge-a', 'logobadge-b'], shape: 'band' },
   { id: 'live', name: 'LIVE 배지', text: '팝콘 심볼과 LIVE 글자로 방송 중임을 표시하는 배지입니다.', clips: ['live-a', 'live-b'], shape: 'band' },
   { id: 'pattern', name: '심볼 패턴', text: '팝콘 심볼을 활용한 패턴 애니메이션입니다.', clips: ['pattern-a', 'pattern-b'], shape: 'tall' },
   { id: 'pop', name: '팝 트랜지션', text: '팝콘 심볼의 크기를 활용한 화면 전환입니다.', clips: ['pop-a', 'pop-b'], shape: 'tall' },
-  { id: 'icon', name: '아이콘 트랜지션', text: '라이브팝 아이콘을 사용한 화면 전환입니다.', clips: ['icon'], shape: 'wide' },
+  { id: 'icon', name: '아이콘 트랜지션', text: 'LIVEPOP 아이콘을 사용한 화면 전환입니다.', clips: ['icon'], shape: 'wide' },
 ];
 /* plays only while on screen; reduced motion shows the still */
 function Clip({ name, label }: { name: string; label: string }) {
@@ -177,7 +177,7 @@ function Clip({ name, label }: { name: string; label: string }) {
 /* combination mark motion, from Figma "09 · Motion · Combination Mark" */
 function ComboMotion() {
   return (
-    <svg className="cm" viewBox="0 0 690 140" role="img" aria-label="팝콘 심볼과 워드마크가 차례로 나타나는 라이브팝 조합 마크">
+    <svg className="cm" viewBox="0 0 690 140" role="img" aria-label="팝콘 심볼과 워드마크가 차례로 나타나는 LIVEPOP 조합 마크">
       <defs><clipPath id="cm-clip"><rect x="164.566" y="18.168" width="524.916" height="103.664" /></clipPath></defs>
       <g className="cm-all">
         <g clipPath="url(#cm-clip)">
@@ -194,7 +194,7 @@ function ComboMotion() {
 /* icon transition motion, from Figma "17 · Motion · Icon Transition": six icons 1.2s each */
 function IconMotion() {
   return (
-    <div className="it" role="img" aria-label={`라이브팝 일러스트 아이콘 ${ICONS.map((i) => i.name).join(' ')}`}>
+    <div className="it" role="img" aria-label={`LIVEPOP 일러스트 아이콘 ${ICONS.map((i) => i.name).join(' ')}`}>
       {ICONS.map((ic, i) => (
         <div key={ic.name} className="it-scene" data-tone={ic.tone} style={{ animationDelay: i === 0 ? '0s' : `${-(7.2 - i * 1.2).toFixed(1)}s` }}>
           <svg viewBox={ic.vb} aria-hidden><path d={ic.d} fill="currentColor" fillRule={ic.evenodd ? 'evenodd' : undefined} /></svg>
@@ -218,11 +218,11 @@ function BrandPage() {
           <div className="s-content">
             <section className="s-sec s-sec-first" id="intro">
               <p className="s-lead">누구나 라이브 스토어를 여는 세상</p>
-              <p className="s-body s-body-after">라이브팝은 폰 하나로 라이브 스토어를 열 수 있게 도와줍니다. 준비는 가볍게 고객과 만나는 시간은 즐겁게 만듭니다.</p>
+              <p className="s-body s-body-after">LIVEPOP은 폰 하나로 라이브 스토어를 열 수 있게 도와줍니다. 준비는 가볍게 고객과 만나는 시간은 즐겁게 만듭니다.</p>
               <figure className="s-photo s-rv"><img src={poster} alt="정류장 광고판에 걸린 팝 라임 포스터 POP OPEN YOUR SHOP" /></figure>
             </section>
 
-            <Sec id="values" title="핵심 가치" text="라이브팝은 라이브로 취향이 같은 사람들이 만나고 함께 즐기기를 바랍니다.">
+            <Sec id="values" title="핵심 가치" text="LIVEPOP은 라이브로 취향이 같은 사람들이 만나고 함께 즐기기를 바랍니다.">
               <div className="s-values">
                 {VALUES.map((v) => (
                   <div key={v.word} className="s-value" style={{ background: v.bg, color: v.fg }}>
@@ -290,7 +290,7 @@ function BrandPage() {
               <IconMotion />
             </Sec>
 
-            <Sec id="motion" title="모션" text="라이브팝의 움직임은 모두 팝콘 심볼에서 시작합니다.">
+            <Sec id="motion" title="모션" text="LIVEPOP의 움직임은 모두 팝콘 심볼에서 시작합니다.">
               {MOTIONS.map((m) => (
                 <Sub key={m.id} title={m.name} text={m.text}>
                   <div className="s-clips" data-shape={m.shape}>

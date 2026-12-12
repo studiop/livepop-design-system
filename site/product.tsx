@@ -70,7 +70,7 @@ const Phone = ({ children, h }: { children: ReactNode; h: number }) => <div clas
 function Start() {
   return (
     <>
-      <p className="s-lead">라이브팝의 프로덕트 디자인 시스템 POPCORN입니다.</p>
+      <p className="s-lead">LIVEPOP의 프로덕트 디자인 시스템 POPCORN입니다.</p>
       <Sec id="install" title="설치" text="패키지를 설치하고 스타일 파일을 불러옵니다. React 18 이상을 지원합니다.">
         <Code>{`npm i ./livepop-ui-1.0.0.tgz
 
@@ -796,7 +796,7 @@ export function ProductPage({ page }: { page: string }) {
   const next = PRODUCT_PAGES[i + 1];
   return (
     <main>
-      {p.id === 'start' && <div className="s-cover-img"><img src={cover} alt="라이브팝 온보딩 화면이 켜진 검은 아이폰" /></div>}
+      {p.id === 'start' && <div className="s-cover-img"><img src={cover} alt="LIVEPOP 온보딩 화면이 켜진 검은 아이폰" /></div>}
       <div className="s-page" data-cover={p.id === 'start'}>
         <h1 className="s-ptitle">{p.title}</h1>
         <div className="s-layout">
