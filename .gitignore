@@ -1,0 +1,16 @@
+# dependencies and build output (rebuild with npm run build)
+node_modules/
+packages/livepop-ui/dist/
+
+# packed releases go to GitHub Releases, not the repo
+*.tgz
+*.zip
+
+# local and secret files
+.claude/settings.local.json
+.env*
+.DS_Store
+
+# internal planning docs (kept on this Mac only)
+PRODUCT.md
+00_PLAN.md

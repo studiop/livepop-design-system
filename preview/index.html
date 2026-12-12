@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LivePop UI · Preview</title>
+<link rel="icon" href="../packages/livepop-ui/brand/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../packages/livepop-ui/brand/favicon.ico" sizes="48x48" />
+<link rel="stylesheet" href="./assets/styles.css?v=1796950554033" />
+<style>
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; margin: 0; background: var(--lp-color-bg-subtle); color: var(--lp-color-text-primary); font-family: var(--lp-font-sans); }
+  .pv { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  .pv-side { position: sticky; top: 0; height: 100vh; padding: 32px 24px; background: var(--lp-color-bg-default); border-right: 1px solid var(--lp-color-border-subtle); display: flex; flex-direction: column; gap: 8px; }
+  .pv-side nav { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+  .pv-side a { color: var(--lp-color-text-secondary); text-decoration: none; padding: 8px 12px; border-radius: var(--lp-radius-lg); }
+  .pv-side a:hover { background: var(--lp-color-bg-muted); color: var(--lp-color-text-primary); }
+  .pv-main { padding: 48px 56px 120px; display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .pv-hero { display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }
+  .pv-code { margin: 0; padding: 16px 20px; background: var(--lp-color-bg-inverse); color: var(--lp-color-text-inverse); border-radius: var(--lp-radius-xl); font: 13px/20px ui-monospace, Menlo, monospace; width: fit-content; }
+  .pv-section { background: var(--lp-color-bg-default); border-radius: var(--lp-radius-3xl); padding: 32px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 24px; }
+  .pv-h { margin: 0; }
+  .pv-desc, .pv-muted { margin: 0; color: var(--lp-color-text-tertiary); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .pv-col { flex-direction: column; align-items: flex-start; }
+  .pv-dark { background: linear-gradient(135deg, #3a3330, #14110f); padding: 20px; border-radius: var(--lp-radius-2xl); }
+  .pv-dark.pv-col { max-width: 402px; }
+  .pv-phone { width: 402px; border: 1px solid var(--lp-color-border-subtle); border-radius: var(--lp-radius-4xl); overflow: hidden; background: var(--lp-color-bg-default); display: flex; flex-direction: column; gap: 16px; }
+  .pv-screens { display: flex; flex-wrap: wrap; gap: 40px 32px; }
+  .pv-screen-wrap { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .pv-screen { --lp-screen-h: 874px; --lp-safe-top: 62px; --lp-safe-bottom: 34px; width: 402px; height: 874px; border-radius: 32px; overflow: hidden; transform: translateZ(0); box-shadow: 0 0 0 1px var(--lp-color-border-subtle); }
+  .pv-screen-wrap code { margin-left: 6px; }
+  .pv-status { position: absolute; z-index: 10000; left: 0; top: 0; width: 402px; height: 62px; pointer-events: none; }
+  .pv-home { position: absolute; z-index: 10000; left: 50%; bottom: 8px; width: 144px; height: 5px; margin-left: -72px; border-radius: 100px; background: currentColor; pointer-events: none; }
+  .pv-tone-dark { color: #0c1b04; }
+  .pv-tone-light { color: #fff; }
+  /* Splash: dark on lime, light while the dark half shows (Figma 14.22% to 64.22% of 9s) */
+  .pv-tone-splash { animation: pv-splash-tone 9s linear infinite; }
+  @keyframes pv-splash-tone { 0%, 14.21% { color: #0c1b04; } 14.22%, 64.21% { color: #fff; } 64.22%, 100% { color: #0c1b04; } }
+  .pv-swatch { display: flex; flex-direction: column; gap: 6px; width: 96px; }
+  .pv-swatch span { height: 56px; border-radius: var(--lp-radius-lg); box-shadow: inset 0 0 0 1px var(--lp-color-border-subtle); }
+  .pv-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .pv-icon { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border-radius: var(--lp-radius-lg); background: var(--lp-color-bg-subtle); color: var(--lp-color-icon-primary); }
+  .pv-icon code { color: var(--lp-color-text-tertiary); }
+  .pv-toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); width: 362px; }
+  @media (max-width: 800px) { .pv { grid-template-columns: 1fr; } .pv-side { display: none; } .pv-main { padding: 24px 16px; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="./assets/app.js?v=1796950554033"></script>
+</body>
+</html>

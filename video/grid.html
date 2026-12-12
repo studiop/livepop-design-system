@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LivePop UI</title>
+<style>
+@font-face{font-family:Pretendard;font-weight:500;src:url(../packages/livepop-ui/dist/fonts/Pretendard-Medium.woff)}
+@font-face{font-family:Pretendard;font-weight:600;src:url(../packages/livepop-ui/dist/fonts/Pretendard-SemiBold.woff)}
+@font-face{font-family:Nikkei;src:url(../packages/livepop-ui/dist/fonts/PPNikkeiJournal-Ultrabold.woff2)}
+html,body{margin:0;background:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1280px;height:720px;font-family:Pretendard,sans-serif;letter-spacing:-.01em;color:#0C1B04}
+.t{position:absolute;overflow:hidden;border-radius:28px;animation:in .7s cubic-bezier(.23,1,.32,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.no{position:absolute;left:32px;top:28px;font-size:15px;font-weight:600;opacity:.5}
+.copy{position:absolute;left:32px;top:54px;right:32px;word-break:keep-all;font-size:21px;line-height:1.4;font-weight:500;margin:0;color:rgba(12,27,4,.56)}
+.copy b{font-weight:600;color:#0C1B04}
+.rise{animation:rise .9s cubic-bezier(.23,1,.32,1) both}
+@keyframes rise{from{transform:translateY(48px);opacity:0}}
+/* 01 */
+#f{left:40px;top:40px;width:400px;height:312px;background:#E7EAE3}
+#f .logo{position:absolute;left:32px;top:156px;color:#0C1B04}
+#f .sw{position:absolute;left:32px;top:220px;display:flex;align-items:center;gap:10px}
+#f .sw i{width:48px;height:48px;border-radius:50%;display:block}
+#f .sw .aa{font:44px/48px Nikkei;margin-left:12px;width:auto;height:auto}
+#f .sw .r{width:48px;height:48px;border-radius:14px;border:2px solid #0C1B04;box-sizing:border-box}
+/* 02 */
+#c{left:456px;top:40px;width:784px;height:312px;background:#E7EAE3;animation-delay:.1s}
+#c .sheet{position:absolute;left:32px;top:132px;width:380px;border-radius:32px 32px 0 0;filter:drop-shadow(0 10px 30px rgba(12,27,4,.12));animation-delay:.5s}
+#c .stack{position:absolute;left:444px;top:156px}
+#c .stack div{display:flex;align-items:center;gap:12px}
+#c .stack img{display:block;animation-delay:.6s}
+/* 03 */
+#p{left:40px;top:368px;width:784px;height:312px;background:#E7EAE3;animation-delay:.2s}
+.ph{position:absolute;top:132px;width:170px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(12,27,4,.06),0 12px 32px rgba(12,27,4,.08)}
+.ph img{display:block;width:100%;margin-top:-18px}
+/* 04 */
+#d{left:840px;top:368px;width:400px;height:312px;background:#0C1B04;color:#fff;animation-delay:.3s}
+#d .copy{color:rgba(255,255,255,.55)} #d .copy b{color:#fff}
+.row{position:absolute;left:32px;height:36px;width:150px;display:flex;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box;background:rgba(255,255,255,.08);border-radius:10px;font-size:14px;font-weight:600}
+#d svg.lines{position:absolute;left:0;top:0}
+#d .lines path{fill:none;stroke:#6D766A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s cubic-bezier(.23,1,.32,1) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.node{position:absolute;left:214px;top:186px;width:154px;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;box-sizing:border-box;background:#fff;color:#0C1B04;border-radius:14px}
+.node img{width:30px;height:30px}
+.node small{display:block;font-size:11px;color:rgba(12,27,4,.5);font-weight:500;margin-bottom:1px}
+.node strong{font-size:15px;font-weight:600}
+#f .copy,#d .copy{font-size:20px}
+#f .logo{top:170px} #f .sw{top:228px}
+</style></head><body><div class="stage">
+<div class="t" id="f"><span class="no">01</span><p class="copy"><b>파운데이션.</b> 모든 디자인의 바탕이 되는 시각 규칙</p>
+ <div class="logo rise" style="animation-delay:.4s"><svg viewBox="0 0 203 40" height="30" width="152" fill="none" class="lp-logo" role="img" aria-label="LivePop"><path d="M0 0.882031H8.52942V30.8234H24.4011V39.1176H0V0.882031Z" fill="currentColor"></path><path d="M27.4434 0.882031H35.9728V39.1176H27.4434V0.882031Z" fill="currentColor"></path><path d="M40.5016 0.882031H49.031V29.2946C52.796 28.2357 55.5994 26.1867 57.4431 23.1476C59.2859 20.1091 60.208 16.0396 60.208 10.9417V0.882031H68.7375V11.1174C68.7375 17.3926 67.5702 22.6175 65.2376 26.7943C62.9036 30.9706 59.6199 34.069 55.3846 36.0881C51.1489 38.1086 46.1877 39.1176 40.5021 39.1176L40.5016 0.882031Z" fill="currentColor"></path><path d="M72.9136 0.882031H97.9726V9.17629H81.443V15.9408H94.6376V23.941H81.443V30.8234H97.9726V39.1176H72.9136V0.882031Z" fill="currentColor"></path><path d="M102.427 0.882031H109.191C110.564 0.882031 111.819 0.902459 112.956 0.94094C114.093 0.980371 115.074 1.03928 115.897 1.11719C118.681 1.47017 121.093 2.28444 123.133 3.55858C125.171 4.83367 126.74 6.49974 127.839 8.5587C128.936 10.6172 129.486 12.9412 129.486 15.5294C129.486 18.3922 128.77 20.9319 127.339 23.1472C125.907 25.3629 123.917 27.0789 121.368 28.2941C118.818 29.5103 115.877 30.1179 112.544 30.1179H110.956V39.1176H102.427V0.882031ZM112.544 22.1182C114.23 22.1182 115.692 21.8441 116.927 21.2949C118.163 20.7462 119.142 19.9913 119.868 19.0297C120.593 18.0696 120.956 16.8824 120.956 15.471C120.956 14.0595 120.613 12.8533 119.927 11.8533C119.241 10.8538 118.28 10.1184 117.045 9.64709C115.81 9.17676 114.348 8.94161 112.662 8.94161H110.956V22.1182H112.544Z" fill="currentColor"></path><path d="M141.664 37.3529C138.644 35.5885 136.261 33.1766 134.517 30.1181C132.771 27.0591 131.899 23.6675 131.899 19.9411C131.899 16.2146 132.771 12.8336 134.517 9.79406C136.261 6.75551 138.644 4.36305 141.664 2.61764C144.683 0.87318 148.055 0 151.781 0C155.507 0 158.899 0.87318 161.958 2.61764C165.017 4.36352 167.408 6.75598 169.134 9.79406C170.859 12.8336 171.722 16.2165 171.722 19.9411C171.722 23.6656 170.859 27.0586 169.134 30.1181C167.408 33.1766 165.017 35.589 161.958 37.3529C158.899 39.1178 155.506 40 151.781 40C148.056 40 144.683 39.1178 141.664 37.3529ZM157.576 30.0881C159.32 29.0496 160.693 27.6467 161.693 25.8823C162.693 24.1174 163.193 22.1763 163.193 20.0584C163.193 17.9021 162.693 15.9215 161.693 14.1172C160.693 12.3138 159.32 10.8919 157.576 9.85202C155.83 8.81304 153.919 8.29331 151.84 8.29331C149.762 8.29331 147.849 8.82254 146.105 9.88195C144.359 10.9409 142.977 12.3628 141.958 14.1467C140.938 15.932 140.428 17.9021 140.428 20.0584C140.428 22.1763 140.938 24.1174 141.958 25.8823C142.977 27.6467 144.359 29.0496 146.105 30.0881C147.849 31.1276 149.761 31.6468 151.84 31.6468C153.92 31.6468 155.83 31.1276 157.576 30.0881Z" fill="currentColor"></path><path d="M175.487 0.882031H182.251C183.624 0.882031 184.878 0.902459 186.016 0.94094C187.153 0.980371 188.134 1.03928 188.957 1.11719C191.741 1.47017 194.153 2.28444 196.193 3.55858C198.231 4.83367 199.8 6.49974 200.899 8.5587C201.996 10.6172 202.546 12.9412 202.546 15.5294C202.546 18.3922 201.83 20.9319 200.398 23.1472C198.967 25.3629 196.977 27.0789 194.428 28.2941C191.878 29.5103 188.937 30.1179 185.604 30.1179H184.016V39.1176H175.487V0.882031ZM185.604 22.1182C187.29 22.1182 188.752 21.8441 189.987 21.2949C191.222 20.7462 192.202 19.9913 192.928 19.0297C193.653 18.0696 194.016 16.8824 194.016 15.471C194.016 14.0595 193.672 12.8533 192.987 11.8533C192.3 10.8538 191.34 10.1184 190.105 9.64709C188.869 9.17676 187.408 8.94161 185.722 8.94161H184.016V22.1182H185.604Z" fill="currentColor"></path></svg></div>
+ <div class="sw rise" style="animation-delay:.5s"><i style="background:#0C1B04"></i><i style="background:#C5F655"></i><i style="background:#fff"></i><i class="r"></i><span class="aa">Aa</span></div></div>
+<div class="t" id="c"><span class="no">02</span><p class="copy"><b>컴포넌트.</b> 파운데이션으로 만든 재사용 가능한 UI 단위</p>
+ <img class="sheet rise" src="figma-assets/sheet.png">
+ <img class="stack rise" src="figma-assets/c-stack.png" style="width:320px;animation-delay:.65s"></div>
+<div class="t" id="p"><span class="no">03</span><p class="copy"><b>패턴.</b> 컴포넌트를 조합해 화면을 구성하는 방식</p>
+ <div class="ph rise" style="left:32px;animation-delay:.6s"><img src="figma-assets/03-discover.png"></div>
+ <div class="ph rise" style="left:218px;animation-delay:.7s"><img src="figma-assets/04-live.png"></div>
+ <div class="ph rise" style="left:404px;animation-delay:.8s"><img src="figma-assets/08-checkout.png"></div>
+ <div class="ph rise" style="left:590px;animation-delay:.9s"><img src="figma-assets/09-order-complete.png"></div></div>
+<div class="t" id="d"><span class="no">04</span><p class="copy"><b>도큐멘테이션.</b> 디자인 시스템 사용설명서</p>
+ <svg class="lines" width="400" height="312"><path pathLength="1" d="M182 168 H188 Q198 168 198 178 V204 Q198 214 208 214 H214" style="animation-delay:1.1s"/><path pathLength="1" d="M182 260 H188 Q198 260 198 250 V224 Q198 214 208 214 H214" style="animation-delay:1.2s"/><path pathLength="1" d="M182 214 H214" style="animation-delay:1.3s"/></svg>
+ <div class="row rise" style="top:150px;animation-delay:.8s"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 6.2C21 5.62 21 5.25 20.98 4.97C20.95 4.7 20.92 4.6 20.89 4.55C20.79 4.36 20.64 4.21 20.45 4.11C20.4 4.08 20.3 4.05 20.03 4.02C19.75 4 19.38 4 18.8 4H18.4C17.26 4 16.47 4 15.85 4.05C15.25 4.1 14.9 4.19 14.64 4.33C14.07 4.61 13.61 5.07 13.33 5.64C13.19 5.9 13.1 6.25 13.05 6.85C13.03 7.16 13.01 7.52 13.01 7.93L13 9.4V18.11C13.5 17.71 14.07 17.4 14.69 17.22C15.43 16.99 16.23 17 17.42 17H18.8C19.38 17 19.75 17 20.03 16.98C20.3 16.95 20.4 16.92 20.45 16.89C20.64 16.79 20.79 16.64 20.89 16.45C20.92 16.4 20.95 16.3 20.98 16.03C21 15.75 21 15.38 21 14.8V6.2ZM3 14.8C3 15.38 3 15.75 3.02 16.03C3.05 16.3 3.08 16.4 3.11 16.45C3.21 16.64 3.36 16.79 3.55 16.89C3.6 16.92 3.7 16.95 3.97 16.98C4.25 17 4.62 17 5.2 17H6.58C7.77 17 8.57 16.99 9.31 17.22C9.93 17.4 10.5 17.71 11 18.11V9.4C11 8.26 11 7.47 10.95 6.85C10.9 6.25 10.81 5.9 10.67 5.64C10.39 5.07 9.93 4.61 9.36 4.33C9.1 4.19 8.75 4.1 8.15 4.05C7.53 4 6.74 4 5.6 4H5.2C4.62 4 4.25 4 3.97 4.02C3.7 4.05 3.6 4.08 3.55 4.11C3.36 4.21 3.21 4.36 3.11 4.55C3.08 4.6 3.05 4.7 3.02 4.97C3 5.25 3 5.62 3 6.2V14.8ZM23 14.8C23 15.34 23 15.81 22.97 16.2C22.94 16.59 22.87 16.98 22.67 17.36C22.39 17.93 21.93 18.39 21.36 18.67C20.98 18.87 20.59 18.94 20.2 18.97C19.81 19 19.34 19 18.8 19H17.42C16.11 19 15.66 19.01 15.27 19.13C14.89 19.24 14.54 19.43 14.24 19.68C13.92 19.94 13.66 20.31 12.93 21.4L12.83 21.55C12.65 21.83 12.33 22 12 22C11.67 22 11.35 21.83 11.17 21.55L11.07 21.4C10.34 20.31 10.08 19.94 9.76 19.68C9.46 19.43 9.11 19.24 8.73 19.13C8.34 19.01 7.89 19 6.58 19H5.2C4.66 19 4.19 19 3.8 18.97C3.41 18.94 3.02 18.87 2.64 18.67C2.07 18.39 1.61 17.93 1.33 17.36C1.13 16.98 1.06 16.59 1.03 16.2C1 15.81 1 15.34 1 14.8V6.2C1 5.66 1 5.19 1.03 4.8C1.06 4.41 1.13 4.02 1.33 3.64C1.61 3.07 2.07 2.61 2.64 2.33C3.02 2.13 3.41 2.06 3.8 2.03C4.19 2 4.66 2 5.2 2H5.6C6.7 2 7.59 2 8.31 2.06C9.04 2.12 9.68 2.24 10.27 2.54C10.95 2.89 11.54 3.39 12 4C12.46 3.39 13.05 2.89 13.73 2.54C14.32 2.24 14.96 2.12 15.69 2.06C16.41 2 17.3 2 18.4 2H18.8C19.34 2 19.81 2 20.2 2.03C20.59 2.06 20.98 2.13 21.36 2.33C21.93 2.61 22.39 3.07 22.67 3.64C22.87 4.02 22.94 4.41 22.97 4.8C23 5.19 23 5.66 23 6.2V14.8Z" fill="currentColor"/></svg>사용 규칙</div>
+ <div class="row rise" style="top:196px;animation-delay:.9s"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12ZM15.79 8.29C16.18 7.9 16.82 7.9 17.21 8.29C17.6 8.68 17.6 9.32 17.21 9.71L11.21 15.71C10.82 16.1 10.18 16.1 9.79 15.71L6.79 12.71L6.72 12.63C6.4 12.24 6.43 11.66 6.79 11.29C7.16 10.93 7.74 10.9 8.13 11.22L8.21 11.29L10.5 13.59L15.79 8.29ZM23 12C23 18.08 18.08 23 12 23C5.92 23 1 18.08 1 12C1 5.92 5.92 1 12 1C18.08 1 23 5.92 23 12Z" fill="currentColor"/></svg>디자인 규칙</div>
+ <div class="row rise" style="top:242px;animation-delay:1s"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13.02 2.78C13.14 2.24 13.68 1.9 14.22 2.02C14.76 2.14 15.1 2.68 14.98 3.22L10.98 21.22C10.86 21.76 10.32 22.1 9.78 21.98C9.24 21.86 8.9 21.32 9.02 20.78L13.02 2.78ZM6.29 6.29C6.68 5.9 7.32 5.9 7.71 6.29C8.1 6.68 8.1 7.32 7.71 7.71L3.41 12L7.71 16.29L7.78 16.37C8.1 16.76 8.07 17.34 7.71 17.71C7.34 18.07 6.76 18.1 6.37 17.78L6.29 17.71L1.29 12.71C0.9 12.32 0.9 11.68 1.29 11.29L6.29 6.29ZM16.29 6.29C16.66 5.93 17.24 5.9 17.63 6.22L17.71 6.29L22.71 11.29C23.1 11.68 23.1 12.32 22.71 12.71L17.71 17.71C17.32 18.1 16.68 18.1 16.29 17.71C15.9 17.32 15.9 16.68 16.29 16.29L20.59 12L16.29 7.71L16.22 7.63C15.9 7.24 15.93 6.66 16.29 6.29Z" fill="currentColor"/></svg>컴포넌트 설명</div>
+ <div class="node rise" style="animation-delay:1.4s"><img src="figma-assets/app-icon-1024.png"><div><small>AGENTS.md</small><strong>LivePop UI</strong></div></div></div>
+</div></body></html>

@@ -1,0 +1,60 @@
+{
+  "name": "livepop-ui",
+  "version": "1.0.0",
+  "description": "LivePop design system — React components, tokens and styles",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind-preset": "./dist/tailwind.preset.cjs",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./fonts/*": "./dist/fonts/*",
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js",
+      "require": "./dist/icons.cjs"
+    },
+    "./svg/*": "./svg/*",
+    "./brand/*": "./brand/*"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "svg",
+    "brand"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "icons": "node scripts/gen-icons.mjs && node scripts/gen-icons-all.mjs",
+    "build": "node scripts/gen-icons.mjs && node scripts/gen-icons-all.mjs && tsup && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "brand": "node scripts/gen-app-icons.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  }
+}
