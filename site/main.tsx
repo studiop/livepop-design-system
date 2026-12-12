@@ -323,9 +323,9 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 function useHead(route: Route) {
   useEffect(() => {
     const page = PRODUCT_PAGES.find((p) => p.id === route.page);
-    // brand name first: 라이브팝 브랜드 가이드 / 라이브팝 프로덕트 가이드 – 색상
-    const title = route.area === 'product' && page
-      ? `라이브팝 프로덕트 가이드 – ${page.label}`
+    // 라이브팝 브랜드 가이드 / 라이브팝 프로덕트 디자인 시스템 (– 페이지)
+    const title = route.area === 'product'
+      ? `라이브팝 프로덕트 디자인 시스템${page && page.id !== 'start' ? ` – ${page.label}` : ''}`
       : '라이브팝 브랜드 가이드';
     // the description is the page's own lead sentence, so it never drifts from the page
     const lead = document.querySelector(route.area === 'product' ? 'main .s-lead' : 'main .s-body-after')?.textContent?.trim() ?? '';
