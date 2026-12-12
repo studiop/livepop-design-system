@@ -56,3 +56,35 @@ const p = join(here, 'index.html');
 const v = Date.now();
 writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:assets\/)?(?:styles\.css|site\.css|app\.js))(\?v=\d+)?/g, `$1?v=${v}`));
 console.log('site → site/index.html');
+
+// ---- search: one static entry per product page + sitemap -------------------------------------
+// The app routes with #/product/<id>, which search engines ignore. Each page also gets a real
+// address (site/product/<id>/) with its own title, description and canonical; the app reads that path.
+const ORIGIN = 'https://studiop.github.io/livepop-design-system/site/';
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const src = readFileSync(join(here, 'product.tsx'), 'utf8');
+const body = src.slice(src.indexOf('const BODY'));
+const fnOf = Object.fromEntries([...body.slice(0, body.indexOf('};')).matchAll(/([\w-]+): (\w+)/g)].map((m) => [m[1], m[2]]));
+const leadOf = (fn) => { const i = src.indexOf(`function ${fn}(`); const m = i < 0 ? null : src.slice(i).match(/s-lead">([^<]+)<\/p>/); return m ? m[1].trim() : ''; };
+const pages = [...src.matchAll(/\{ id: '([\w-]+)', label: '([^']+)'/g)].map((m) => ({ id: m[1], label: m[2] }));
+const shell = readFileSync(p, 'utf8');
+const urls = [ORIGIN];
+rmSync(join(here, 'product'), { recursive: true, force: true });
+for (const { id, label } of pages) {
+  const title = `라이브팝 프로덕트 디자인 시스템${id === 'start' ? '' : ` – ${label}`}`;
+  const desc = leadOf(fnOf[id]);
+  const url = `${ORIGIN}product/${id}/`;
+  let html = shell
+    .replace('<head>', '<head>\n<base href="../../" />')
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(desc)}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(desc)}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`);
+  mkdirSync(join(here, 'product', id), { recursive: true });
+  writeFileSync(join(here, 'product', id, 'index.html'), html);
+  urls.push(url);
+}
+writeFileSync(join(here, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`search → ${pages.length} product pages + sitemap.xml`);

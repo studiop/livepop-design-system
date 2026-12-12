@@ -12,6 +12,9 @@ import { PRODUCT_PAGES, ProductPage } from './product';
 type Area = 'brand' | 'product';
 type Route = { area: Area; page: string };
 const parse = (): Route => {
+  // search-friendly addresses (site/product/<id>/) open the same page as #/product/<id>
+  const path = !location.hash && location.pathname.match(/\/product\/([\w-]+)\/?$/);
+  if (path) return { area: 'product', page: path[1] };
   const [a, p] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (a === 'product') return { area: 'product', page: p ?? 'start' };
   return { area: 'brand', page: 'brand' };
@@ -315,6 +318,7 @@ function BrandPage() {
 
 /* ---------- app ---------- */
 /* ---------- per-page title and description (search results and link previews) ---------- */
+const ORIGIN = 'https://studiop.github.io/livepop-design-system/site/';
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
   let m = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m); }
@@ -333,7 +337,9 @@ function useHead(route: Route) {
     setMeta('name', 'description', lead);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', lead);
-    setMeta('property', 'og:url', location.href);
+    const url = `${ORIGIN}${route.area === 'product' ? `product/${route.page}/` : ''}`;
+    setMeta('property', 'og:url', url);
+    document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', url);
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', lead);
   }, [route.area, route.page]);
