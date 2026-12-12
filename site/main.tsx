@@ -171,7 +171,7 @@ function Clip({ name, label }: { name: string; label: string }) {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} className="s-clip" src={`video/${name}.mp4`} poster={`video/${name}.jpg`} muted loop playsInline preload="metadata" aria-label={label} />;
+  return <video ref={ref} className="s-clip" src={`video/${name}.mp4?v=709`} poster={`video/${name}.jpg`} muted loop playsInline preload="metadata" aria-label={label} />;
 }
 
 /* combination mark motion, from Figma "09 · Motion · Combination Mark" */
