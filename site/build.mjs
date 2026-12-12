@@ -71,7 +71,7 @@ const shell = readFileSync(p, 'utf8');
 const urls = [ORIGIN];
 rmSync(join(here, 'product'), { recursive: true, force: true });
 for (const { id, label } of pages) {
-  const title = `라이브팝 프로덕트 디자인 시스템${id === 'start' ? '' : ` – ${label}`}`;
+  const title = `LIVEPOP 프로덕트 디자인 시스템${id === 'start' ? '' : ` │ ${label}`}`;
   const desc = leadOf(fnOf[id]);
   const url = `${ORIGIN}product/${id}/`;
   let html = shell
