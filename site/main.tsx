@@ -218,7 +218,7 @@ function BrandPage() {
           <div className="s-content">
             <section className="s-sec s-sec-first" id="intro">
               <p className="s-lead">누구나 라이브 스토어를 여는 세상</p>
-              <p className="s-body s-body-after">LIVEPOP은 폰 하나로 라이브 스토어를 열 수 있게 도와줍니다. 복잡한 장비 없이도 오늘 바로 첫 방송을 시작할 수 있습니다.</p>
+              <p className="s-body s-body-after">LIVEPOP은 폰 하나로 라이브 스토어를 열 수 있게 도와줍니다. 복잡한 장비 없이도 바로 방송을 시작하고 고객을 만날 수 있습니다.</p>
               <figure className="s-photo s-rv"><img src={poster} alt="정류장 광고판에 걸린 팝 라임 포스터 POP OPEN YOUR SHOP" /></figure>
             </section>
 
