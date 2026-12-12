@@ -1,4 +1,4 @@
-# LivePop Design System
+# LIVEPOP Design System
 
 라이브팝 구매자 앱을 만드는 디자인 시스템입니다.
 **Figma 컴포넌트·변수와 React 컴포넌트·CSS 토큰이 같은 이름과 같은 값을 씁니다.**

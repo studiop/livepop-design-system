@@ -1,6 +1,6 @@
 # For Claude: "이 디자인 시스템 설치하고 적용해줘"
 
-When the user hands you this folder and asks to install / apply the LivePop design system to their app:
+When the user hands you this folder and asks to install / apply the LIVEPOP design system to their app:
 
 1. Find the app root (the folder with the app's `package.json`). Ask only if there are several candidates.
 2. Run: `node <this folder>/scripts/install.mjs <app root>`

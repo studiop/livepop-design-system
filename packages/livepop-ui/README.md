@@ -1,6 +1,6 @@
 # livepop-ui
 
-LivePop design system for React.
+LIVEPOP design system for React.
 
 ```bash
 npm i ./livepop-ui-1.0.0.tgz

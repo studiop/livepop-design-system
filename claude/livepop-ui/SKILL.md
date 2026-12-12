@@ -1,9 +1,9 @@
 ---
 name: livepop-ui
-description: Build LivePop buyer app screens with the livepop-ui React design system. Use whenever writing or changing LivePop UI (React/Next.js) — screens, components, styles, copy.
+description: Build LIVEPOP buyer app screens with the livepop-ui React design system. Use whenever writing or changing LIVEPOP UI (React/Next.js) — screens, components, styles, copy.
 ---
 
-# LivePop UI
+# LIVEPOP UI
 
 1. Read `AGENTS.md` at the design system root. Its rules are mandatory.
 2. Install once: `npm i ./livepop-ui-1.0.0.tgz` and import `livepop-ui/styles.css` at the app root.

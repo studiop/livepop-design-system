@@ -1,6 +1,6 @@
-# AGENTS.md — LivePop Design System rules for AI coding tools
+# AGENTS.md — LIVEPOP Design System rules for AI coding tools
 
-You are writing UI for LivePop, a live-commerce app for buyers (React web).
+You are writing UI for LIVEPOP, a live-commerce app for buyers (React web).
 Follow these rules exactly.
 
 Sources of truth:

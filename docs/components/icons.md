@@ -20,7 +20,7 @@
 
 ## AppIcon (favicon · app icon)
 
-The single source for the LivePop favicon and app icon. Figma: **App icon** component on the DS page under Logo.
+The single source for the LIVEPOP favicon and app icon. Figma: **App icon** component on the DS page under Logo.
 
 ```tsx
 import { AppIcon } from 'livepop-ui';
