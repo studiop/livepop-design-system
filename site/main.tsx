@@ -52,7 +52,7 @@ const BRAND_SECTIONS = [
 function useReveal(key: string) {
   useEffect(() => {
     const els = [...document.querySelectorAll<HTMLElement>('.s-rv')];
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).dataset.in = 'true'; io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).dataset.in = 'true'; io.unobserve(e.target); } }), { rootMargin: '0px' });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [key]);
