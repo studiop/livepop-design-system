@@ -1,6 +1,6 @@
 // Product pages: foundations, components and patterns of the livepop-ui package.
 // Structure after SEED (seed-design.io): Get started · Foundations · Components · Screens.
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   AppIcon, Avatar, BottomBar, BottomSheet, BrandItem, Button, ChatInput, ChatMessage, Checkbox, Chip, Icon, IconButton, iconNames, InfoRow,
   LiveActionRail, LiveBadge, LiveCardFeature, LiveCardThumbnail, LiveHeader, LiveListItem, LiveProductCard, NavBar, OrderItem, PriceRow,
@@ -460,16 +460,55 @@ function MotionPage() {
 /* =========================================================
    Icons
    ========================================================= */
+type IconSet = { outline: [string, string][]; fill: [string, string][] };
+function useIconSet() {
+  const w = window as unknown as { LP_ICONS?: IconSet };
+  const [set, setSet] = useState<IconSet | undefined>(w.LP_ICONS);
+  useEffect(() => {
+    if (set) return;
+    const s = document.createElement('script');
+    s.src = './assets/icons-all.js';
+    s.onload = () => setSet(w.LP_ICONS);
+    document.head.appendChild(s);
+  }, []);
+  return set;
+}
+function AllIcons() {
+  const set = useIconSet();
+  const [style, setStyle] = useState<'outline' | 'fill'>('outline');
+  const [q, setQ] = useState('');
+  const list = set ? set[style] : [];
+  const key = q.trim().toLowerCase().replace(/[\s-]/g, '');
+  const shown = key ? list.filter(([n]) => n.toLowerCase().includes(key)) : list;
+  return (
+    <>
+      <div className="s-ibar">
+        <div className="s-ibar-tabs">
+          <Chip size="sm" selected={style === 'outline'} onClick={() => setStyle('outline')}>Outline {set ? set.outline.length : ''}</Chip>
+          <Chip size="sm" selected={style === 'fill'} onClick={() => setStyle('fill')}>Fill {set ? set.fill.length : ''}</Chip>
+        </div>
+        <div className="s-ibar-search"><SearchField size="sm" value={q} onValueChange={setQ} placeholder="영문 이름으로 찾기" aria-label="아이콘 검색" /></div>
+      </div>
+      {!set && <p className="s-body">아이콘을 불러오는 중입니다</p>}
+      {set && !shown.length && <p className="s-body">찾는 아이콘이 없습니다</p>}
+      <div className="s-icons s-icons-all">
+        {shown.map(([n, body]) => (
+          <button data-tip="이름 복사" key={n} className="s-icon" onClick={() => copy(n)}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden dangerouslySetInnerHTML={{ __html: body }} />
+            <code>{n}</code>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
 function IconsPage() {
   return (
     <>
       <p className="s-lead">아이콘은 글자를 읽지 않아도 무엇을 하는지 바로 알 수 있게 합니다.</p>
-      <Sec id="set" title="기본 아이콘" text={`앱에서 쓰는 기본 아이콘 ${iconNames.length}개입니다. 평소에는 outline 아이콘을 쓰고 Selected 상태에는 fill 아이콘을 씁니다. 칸을 누르면 이름이 복사됩니다.`}>
-        <div className="s-icons">
-          {iconNames.map((n) => (
-            <button data-tip="이름 복사" key={n} className="s-icon" onClick={() => copy(n)}><Icon name={n} /><code>{n}</code></button>
-          ))}
-        </div>
+      <Sec id="all" title="전체 아이콘" text="앱에서 쓰는 아이콘입니다. 평소에는 outline 아이콘을 쓰고 Selected 상태에는 fill 아이콘을 씁니다. 칸을 누르면 컴포넌트 이름이 복사됩니다.">
+        <AllIcons />
+        <Code>{`import { OutlineGift01 } from 'livepop-ui/icons';`}</Code>
       </Sec>
       <Sec id="size" title="크기와 색" text="기본 크기는 24이며 16과 20 그리고 32를 함께 사용합니다. 색은 icon 토큰을 사용합니다.">
         <Stage>
@@ -478,9 +517,6 @@ function IconsPage() {
         </Stage>
         <Code>{`<Icon name="outline-heart" />
 <Icon name="fill-heart" size={20} />`}</Code>
-      </Sec>
-      <Sec id="all" title="전체 아이콘" text={<>기본 아이콘 외 2436개의 아이콘은 <code>livepop-ui/icons</code>에서 불러옵니다.</>}>
-        <Code>{`import { OutlineGift } from 'livepop-ui/icons';`}</Code>
       </Sec>
       <Sec id="app" title="앱 아이콘" text="파비콘과 앱 아이콘은 라임 배경에 라임 블랙 심볼을 사용합니다. 형태와 색은 변형하지 않습니다.">
         <Stage>{[96, 64, 48, 32].map((s) => <AppIcon key={s} size={s} />)}</Stage>

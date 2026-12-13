@@ -1,6 +1,6 @@
 // Builds the LivePop Design site (site/assets) from the livepop-ui package. Run: node site/build.mjs
 import { build } from '../packages/livepop-ui/node_modules/esbuild/lib/main.js';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,6 +56,21 @@ const p = join(here, 'index.html');
 const v = Date.now();
 writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:assets\/)?(?:styles\.css|site\.css|app\.js))(\?v=\d+)?/g, `$1?v=${v}`));
 console.log('site → site/index.html');
+
+// Full icon set for the icons page, loaded on demand as a script so file:// works too.
+{
+  const comp = (slug) => slug.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('').replace(/^(\d)/, '_$1');
+  const set = {};
+  for (const style of ['outline', 'fill']) {
+    const dir = join(pkg, 'svg', style);
+    set[style] = readdirSync(dir).filter((f) => f.endsWith('.svg')).sort().map((f) => {
+      const body = readFileSync(join(dir, f), 'utf8').replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+      return [comp(`${style}-${f.slice(0, -4)}`), body];
+    });
+  }
+  writeFileSync(join(out, 'icons-all.js'), `window.LP_ICONS=${JSON.stringify(set)};`);
+  console.log(`icons → ${set.outline.length + set.fill.length} icons`);
+}
 
 // ---- search: one static entry per product page + sitemap -------------------------------------
 // The app routes with #/product/<id>, which search engines ignore. Each page also gets a real

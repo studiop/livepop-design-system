@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Logo, PressFeedback } from 'livepop-ui';
 import poster from './img/brand-poster.jpg';
 import { LETTERS, PETALS, ICONS } from './motion/combo-data';
+import { MACHINE } from './motion/popcorn-machine-data';
 import { copy, CursorTip, download, lum, ratio, Sec, SideNav, Sub, Toast, useSpy, type NavRow } from './ui';
 import { PRODUCT_PAGES, ProductPage } from './product';
 
@@ -44,7 +45,7 @@ const BRAND_SECTIONS = [
   { id: 'logo', label: '로고' },
   { id: 'color', label: '색상' },
   { id: 'type', label: '타이포그래피' },
-  { id: 'illustration', label: '일러스트' },
+  { id: 'illustration', label: '일러스트 아이콘' },
   { id: 'motion', label: '모션' },
 ];
 /* ---------- reveal on scroll ---------- */
@@ -159,7 +160,7 @@ const MOTIONS: { id: string; name: string; text: string; clips: string[]; shape:
   { id: 'live', name: 'LIVE 배지', text: '팝콘 심볼과 LIVE 글자로 방송 중임을 표시하는 배지입니다.', clips: ['live-a', 'live-b'], shape: 'band' },
   { id: 'pattern', name: '심볼 패턴', text: '팝콘 심볼을 활용한 패턴 애니메이션입니다.', clips: ['pattern-a', 'pattern-b'], shape: 'tall' },
   { id: 'pop', name: '팝 트랜지션', text: '팝콘 심볼의 크기를 활용한 화면 전환입니다.', clips: ['pop-a', 'pop-b'], shape: 'tall' },
-  { id: 'icon', name: '아이콘 트랜지션', text: 'LIVEPOP 아이콘을 사용한 화면 전환입니다.', clips: ['icon'], shape: 'wide' },
+  { id: 'icon', name: '일러스트 아이콘 트랜지션', text: '일러스트 아이콘을 사용한 화면 전환입니다.', clips: ['icon'], shape: 'wide' },
 ];
 /* plays only while on screen; reduced motion shows the still */
 function Clip({ name, label }: { name: string; label: string }) {
@@ -171,7 +172,7 @@ function Clip({ name, label }: { name: string; label: string }) {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} className="s-clip" src={`video/${name}.mp4?v=srgb`} poster={`video/${name}.jpg`} muted loop playsInline preload="metadata" aria-label={label} />;
+  return <video ref={ref} className="s-clip" src={`video/${name}.mp4?v=srgb7`} poster={`video/${name}.jpg?v=7`} muted loop playsInline preload="metadata" aria-label={label} />;
 }
 
 /* combination mark motion, from Figma "09 · Motion · Combination Mark" */
@@ -191,16 +192,31 @@ function ComboMotion() {
     </svg>
   );
 }
-/* icon transition motion, from Figma "17 · Motion · Icon Transition": six icons 1.2s each */
-function IconMotion() {
+/* POPCORN Maker: basic icons in, illustration icons out (tools/popcorn-maker) */
+// fill/arrow-circle-right from livepop-ui
+const ARROW_CIRCLE = 'M1 12C1 18.08 5.92 23 12 23C18.08 23 23 18.08 23 12C23 5.92 18.08 1 12 1C5.92 1 1 5.92 1 12ZM7 12C7 11.45 7.45 11 8 11H13.59L11.29 8.71C10.9 8.32 10.9 7.68 11.29 7.29C11.68 6.9 12.32 6.9 12.71 7.29L16.71 11.29C17.1 11.68 17.1 12.32 16.71 12.71L12.71 16.71C12.32 17.1 11.68 17.1 11.29 16.71C10.9 16.32 10.9 15.68 11.29 15.29L13.59 13H8C7.45 13 7 12.55 7 12Z';
+
+function PopcornMachine() {
+  const corn = ICONS[0];
   return (
-    <div className="it" role="img" aria-label={`LIVEPOP 일러스트 아이콘 ${ICONS.map((i) => i.name).join(' ')}`}>
-      {ICONS.map((ic, i) => (
-        <div key={ic.name} className="it-scene" data-tone={ic.tone} style={{ animationDelay: i === 0 ? '0s' : `${-(7.2 - i * 1.2).toFixed(1)}s` }}>
-          <svg viewBox={ic.vb} aria-hidden><path d={ic.d} fill="currentColor" fillRule={ic.evenodd ? 'evenodd' : undefined} /></svg>
-        </div>
-      ))}
-    </div>
+    <figure className="pm" aria-label="기본 아이콘이 POPCORN Maker를 지나 일러스트 아이콘이 되는 과정">
+      <div className="pm-col pm-in">
+        {MACHINE.map((m, i) => <svg key={m.name} viewBox="0 0 24 24" style={{ animationDelay: `${i * 2}s` }} aria-label={`기본 ${m.name} 아이콘`}><path d={m.src} fill="currentColor" /></svg>)}
+      </div>
+      <svg className="pm-arrow pm-arrow-in" viewBox="0 0 24 24" aria-hidden><path d={ARROW_CIRCLE} fill="currentColor" fillRule="evenodd" /></svg>
+      <div className="pm-machine">
+        <svg viewBox="0 0 350 376" aria-hidden><path d={corn.d} fill="currentColor" /></svg>
+      </div>
+      <svg className="pm-arrow pm-arrow-out" viewBox="0 0 24 24" aria-hidden><path d={ARROW_CIRCLE} fill="currentColor" fillRule="evenodd" /></svg>
+      <div className="pm-col pm-out">
+        {MACHINE.map((m, i) => (
+          <svg key={m.name} viewBox={m.vb} style={{ animationDelay: `${i * 2}s` }} aria-label={`일러스트 아이콘 ${m.name}`}>
+            <path d={m.out} fill="currentColor" fillRule={m.evenodd ? 'evenodd' : undefined} />
+          </svg>
+        ))}
+      </div>
+      <figcaption className="pm-labels"><span>기본 아이콘</span><span>POPCORN Maker</span><span>일러스트 아이콘</span></figcaption>
+    </figure>
   );
 }
 
@@ -286,8 +302,11 @@ function BrandPage() {
               </div>
             </Sec>
 
-            <Sec id="illustration" title="일러스트" text="배경 그래픽으로 쓰는 일러스트 아이콘입니다.">
-              <IconMotion />
+            <Sec id="illustration" title="일러스트 아이콘" text="배경 그래픽으로 쓰는 일러스트 아이콘입니다.">
+              <div className="s-clips" data-shape="wide"><Clip name="icon" label="일러스트 아이콘이 차례로 바뀌는 모션" /></div>
+              <Sub title="POPCORN Maker" text="기본 아이콘을 넣으면 POPCORN Maker가 일러스트 아이콘으로 만들어 줍니다.">
+                <PopcornMachine />
+              </Sub>
             </Sec>
 
             <Sec id="motion" title="모션" text="LIVEPOP의 움직임은 모두 팝콘 심볼에서 시작합니다.">
