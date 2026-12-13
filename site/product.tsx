@@ -535,6 +535,54 @@ function IconsPage() {
 /* =========================================================
    Components
    ========================================================= */
+/* click effect: dots pop around the button (lime, pink, aqua) */
+const POP_COLORS = ['#C5F655', '#F969B3', '#7DFAF3'];
+/* pop burst: small dots spaced evenly around the button (random start angle each click),
+   fling out with ease-out while growing then shrinking away */
+function popAt(host: HTMLElement) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const w = host.offsetWidth, h = host.offsetHeight;
+  const n = 6 + Math.floor(Math.random() * 3);
+  const start = Math.random() * Math.PI * 2;
+  const btn = host.firstElementChild as HTMLElement;
+  /* lime, pink and aqua in equal share, starting from a random one each click */
+  const c0 = Math.floor(Math.random() * 3);
+  /* the button itself gives a short pop as it is released */
+  btn.animate([{ scale: 1 }, { scale: 1.04, offset: 0.35 }, { scale: 1 }], { duration: 260, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' });
+  for (let i = 0; i < n; i++) {
+    const ang = start + ((i + (Math.random() - 0.5) * 0.4) / n) * Math.PI * 2;
+    const cx = Math.cos(ang), cy = Math.sin(ang);
+    const size = i % 2 ? 4 + Math.random() * 1.5 : 6.5 + Math.random() * 1.5;
+    /* start on the button outline along this angle */
+    const k = Math.min((w / 2) / Math.abs(cx || 1e-6), (h / 2) / Math.abs(cy || 1e-6));
+    const d = 14 + Math.random() * 6;
+    const el = document.createElement('span');
+    el.className = 's-pop';
+    el.style.cssText = `left:${w / 2 + cx * k}px;top:${h / 2 + cy * k}px;width:${size}px;height:${size}px;background:${POP_COLORS[(c0 + i) % 3]}`;
+    host.appendChild(el);
+    const dur = 480 * (0.9 + Math.random() * 0.2), delay = Math.random() * 40;
+    /* travel and size run on separate properties: travel eases out the whole way,
+       size pops in, holds, then snaps away with ease-in so the exit is crisp */
+    el.animate([
+      { translate: '-50% -50%' },
+      { translate: `calc(-50% + ${(cx * d).toFixed(1)}px) calc(-50% + ${(cy * d).toFixed(1)}px)` },
+    ], { duration: dur, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
+    el.animate([
+      { scale: 0, easing: 'cubic-bezier(0.34, 1.3, 0.64, 1)' },
+      { scale: 1, offset: 0.3 },
+      { scale: 1, offset: 0.6, easing: 'cubic-bezier(0.55, 0, 1, 0.45)' },
+      { scale: 0 },
+    ], { duration: dur, delay, fill: 'both' }).onfinish = () => el.remove();
+  }
+}
+function PopButton({ children }: { children: ReactNode }) {
+  return (
+    <span className="s-pophost" onClick={(e) => popAt(e.currentTarget)}>
+      {children}
+    </span>
+  );
+}
+
 function Buttons() {
   return (
     <>
@@ -547,6 +595,13 @@ function Buttons() {
         <Code>{`<Button variant="primary" size="lg">구매하기</Button>
 <Button variant="secondary" size="md" icon>담기</Button>`}</Code>
         <Props rows={[['variant', 'primary · secondary · tertiary', '라임 · 다크 · 그레이'], ['size', 'sm 32 · md 40 · lg 48', '높이'], ['icon', 'IconName · true', 'Label 앞 아이콘'], ['fullWidth', 'boolean', '부모 너비에 맞춤'], ['disabled', 'boolean', 'Disabled 상태']]} />
+      </Sec>
+      <Sec id="click-effect" title="클릭 효과" text="구매하기나 라이브 시작처럼 기쁜 순간의 버튼에는 점이 터지는 클릭 효과를 추천합니다. 버튼을 누르면 버튼이 톡 튀고 둘레에서 라임과 핑크와 아쿠아 점이 뿅 터지고 사라집니다. 움직임 줄이기 설정에서는 터지지 않습니다.">
+        <Stage tone="dark">
+          <PopButton><Button variant="primary">구매하기</Button></PopButton>
+          <PopButton><Button variant="tertiary">라이브 시작</Button></PopButton>
+          <PopButton><IconButton icon="fill-heart" label="좋아요" variant="tertiary" /></PopButton>
+        </Stage>
       </Sec>
       <Sec id="icon-button" title="아이콘 버튼" text="아이콘만 있는 버튼입니다. 영상 위에서는 Overlay Variant를 사용합니다. label은 스크린 리더가 읽는 이름입니다.">
         <Stage>

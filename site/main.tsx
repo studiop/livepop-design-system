@@ -176,14 +176,54 @@ function Clip({ name, label }: { name: string; label: string }) {
 }
 
 /* combination mark motion, from Figma "09 · Motion · Combination Mark" */
+/* dot burst on the symbol shake (2.07s of the 3.95s loop): lime pink aqua dots, new layout every loop */
+const CM_LOOP = 3950, CM_POP = 2070, CM_DOTS = ['#C5F655', '#F969B3', '#7DFAF3'];
+function cmBurst(g: SVGGElement) {
+  const n = 7, start = Math.random() * Math.PI * 2, c0 = Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) {
+    const a = start + ((i + (Math.random() - 0.5) * 0.4) / n) * Math.PI * 2;
+    const cx = Math.cos(a), cy = Math.sin(a), d = 30 + Math.random() * 14, r = i % 2 ? 3 : 4.5;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('cx', String(65.08 + cx * 64)); el.setAttribute('cy', String(70.07 + cy * 64));
+    el.setAttribute('r', String(r)); el.setAttribute('fill', CM_DOTS[(c0 + i) % 3]);
+    el.setAttribute('class', 'cm-dot');
+    g.appendChild(el);
+    const dur = 480, delay = Math.random() * 40;
+    el.animate([{ translate: '0 0' }, { translate: `${(cx * d).toFixed(1)}px ${(cy * d).toFixed(1)}px` }], { duration: dur, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
+    el.animate([
+      { scale: 0, easing: 'cubic-bezier(0.34, 1.3, 0.64, 1)' },
+      { scale: 1, offset: 0.3 },
+      { scale: 1, offset: 0.6, easing: 'cubic-bezier(0.55, 0, 1, 0.45)' },
+      { scale: 0 },
+    ], { duration: dur, delay, fill: 'both' }).onfinish = () => el.remove();
+  }
+}
 function ComboMotion() {
+  const dots = useRef<SVGGElement>(null);
+  const all = useRef<SVGGElement>(null);
+  useEffect(() => {
+    const g = dots.current, root = all.current;
+    if (!g || !root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let timer = 0;
+    /* sync to the CSS loop: each iteration schedules one burst at the shake */
+    const arm = () => { clearTimeout(timer); timer = window.setTimeout(() => cmBurst(g), CM_POP); };
+    root.addEventListener('animationstart', arm);
+    root.addEventListener('animationiteration', arm);
+    const anim = root.getAnimations()[0];
+    if (anim && typeof anim.currentTime === 'number') {
+      const t = anim.currentTime % CM_LOOP;
+      if (t < CM_POP) timer = window.setTimeout(() => cmBurst(g), CM_POP - t);
+    }
+    return () => { clearTimeout(timer); root.removeEventListener('animationstart', arm); root.removeEventListener('animationiteration', arm); };
+  }, []);
   return (
     <svg className="cm" viewBox="0 0 690 140" role="img" aria-label="팝콘 심볼과 워드마크가 차례로 나타나는 LIVEPOP 조합 마크">
       <defs><clipPath id="cm-clip"><rect x="164.566" y="18.168" width="524.916" height="103.664" /></clipPath></defs>
-      <g className="cm-all">
+      <g className="cm-all" ref={all}>
         <g clipPath="url(#cm-clip)">
           {LETTERS.map(([k, d], i) => <path key={k} className={`cm-l${i}`} d={d} fill="#FFFFFF" />)}
         </g>
+        <g ref={dots} />
         <g className="cm-sym">
           {PETALS.map(([cx, cy], i) => <circle key={i} className={`cm-p${i}`} cx={cx} cy={cy} r="25.7384" fill="#C5F655" />)}
           <circle className="cm-kernel" cx="65.0751" cy="70.0687" r="32.8841" fill="#C5F655" />
@@ -303,7 +343,7 @@ function BrandPage() {
             </Sec>
 
             <Sec id="illustration" title="일러스트 아이콘" text="배경 그래픽으로 쓰는 일러스트 아이콘입니다.">
-              <div className="s-clips" data-shape="wide"><Clip name="icon" label="일러스트 아이콘이 차례로 바뀌는 모션" /></div>
+              <div className="s-illust"><img src="img/illust-icons.svg?v=2" alt="LIVEPOP 일러스트 아이콘 팝콘 하트 번개 반짝 채팅 쇼핑백 선물 홈 위치 스마일 음표 티켓" /></div>
               <Sub title="POPCORN Maker" text="기본 아이콘을 넣으면 POPCORN Maker가 일러스트 아이콘으로 만들어 줍니다.">
                 <PopcornMachine />
               </Sub>
